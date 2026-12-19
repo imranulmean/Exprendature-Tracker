@@ -32,7 +32,9 @@ export default function UploadFile(){
     const [images, setImages] = useState([]);
     const [videos, setVideos] = useState([]);
     const dispatch = useDispatch();
-    const { userKey } = useParams();
+    // const { userKey } = useParams();
+    const { userKey: paramUserKey } = useParams();
+    const userKey = paramUserKey === 'samy007' ? 'arz007' : paramUserKey;    
     const [arz007, setarz007]= useState('');
 
     if (!noSleepRef.current) {
@@ -40,13 +42,9 @@ export default function UploadFile(){
       }
 
       useEffect(()=>{
-        ///////// Arz Security ////////
-        // if(userKey == 'arz007'){
-        //   if(currentUser.email !== '' ){
-        //     setarz007('Only Authorized Email can access');
-        //     return;
-        //   }
-        // }
+        if(paramUserKey==='arz007'){
+          return;
+        }
         getFiles();
       },[])
     const enableNoSleep = async () => {
@@ -271,19 +269,9 @@ export default function UploadFile(){
       }
     };    
 
-    ///////// Arz Security ////////
-    // if(arz007 !== ''){
-    //   return (        
-    //     <div className="flex flex-col p-4 items-center gap-2">
-    //       {arz007}
-    //         <Link to='/login' state={{ from: '/upload' }}
-    //                 className="bg-gray-900 px-4 py-2 rounded-lg text-white text-center"
-    //         >
-    //           Log in
-    //         </Link>                     
-    //     </div>
-    //   )
-    // }
+      if(paramUserKey==='arz007'){
+        return;
+      }
     return(
         <div className="w-full bg-gray-200 flex flex-col justify-center items-center p-2">
           {
@@ -340,7 +328,7 @@ export default function UploadFile(){
             {
               progress==100 && <p>Processing...</p>
             } 
-            <div className="flex gap-2 p-2">
+            <div className="flex gap-2 py-2">
               {/* <Button onClick={()=>serverUpload('uploadDrive')} disabled={loading}>Upload Drive</Button> */}
               <Button onClick={directUpload} disabled={loading}>Direct Upload</Button>
               {/* <Button color='light' onClick={()=>serverUpload('uploadLocal')} disabled={loading}>Upload Local</Button>               */}

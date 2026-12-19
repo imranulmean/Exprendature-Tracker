@@ -59,7 +59,7 @@ export default function AdminDrawer(){
                         <Link to='/getHadithBlogs' target="_blank">Hadith Blogs</Link>
                       </Sidebar.Item>                                            
                       <Sidebar.Item icon={HiLogin}>
-                        <Link to='/upload/arz007'>Arz Folder</Link> 
+                        <Link to='/upload/samy007'>Samayra</Link> 
                       </Sidebar.Item>
                       <Sidebar.Item icon={HiPencil}>
                         <Link to='/upload/4574'>Mine Folder</Link> 
