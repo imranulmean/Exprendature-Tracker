@@ -36,6 +36,7 @@ export default function UploadFile(){
     const { userKey: paramUserKey } = useParams();
     const userKey = paramUserKey === 'samy007' ? 'arz007' : paramUserKey;    
     const [arz007, setarz007]= useState('');
+    const [secret, setSecret]=useState("");
 
     if (!noSleepRef.current) {
         noSleepRef.current = new NoSleep();
@@ -273,18 +274,18 @@ export default function UploadFile(){
         return;
       }
     return(
-        <div className="w-full bg-gray-200 flex flex-col justify-center items-center p-2">
-          {
+        <div className="w-full flex flex-col justify-center items-center p-2">
+          {/* {
             (!currentUser && (userKey == 'dad' || userKey == 'chacha')) &&
             <Link to='/login' state={{ from: `/upload/${userKey}` }}
                     className="inline-flex items-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-center text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:hover:border-gray-700 dark:hover:bg-gray-700 dark:focus:ring-gray-700"
             >
               Log in
             </Link>             
-          }
+          } */}
 
           {/* Profile Card           */}
-          {
+          {/* {
             (currentUser && userKey != 'arz007') &&
             <Card className="max-w-sm">
               <div className="flex flex-col items-center">
@@ -296,8 +297,6 @@ export default function UploadFile(){
                   className="mb-3 rounded-full shadow-lg"
                   referrerPolicy="no-referrer"
                 />
-                {/* <h5 className="mb-1 text-xl font-medium text-gray-900 dark:text-white">{currentUser.displayName}</h5> */}
-                {/* <span className="text-sm text-gray-500 dark:text-gray-400">{currentUser.email}</span> */}
                 <div className="mt-4 flex space-x-3 lg:mt-6">
                   <button onClick={handleSignout}
                     className="inline-flex items-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-center text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:hover:border-gray-700 dark:hover:bg-gray-700 dark:focus:ring-gray-700"
@@ -307,37 +306,46 @@ export default function UploadFile(){
                 </div>
               </div>
             </Card>           
-          }
+          } */}
        
         {/* ////////////// File Uploader ///////////// */}
-          <div className="p-4">
-            File uploader
-            <input type="file" accept="image/*,video/*" multiple onChange={(e)=>setFiles(e.target.files)}  ref={fileInputRef} disabled={loading}/>
-            {loading && 
-                <div>
-                    {/* <p>Uploading...{progress}%</p>
-                    <progress value={progress} max="100" /> */}
-                    <p>Total Size:{totalFileSize} MB</p>
-                    <p>{currentFile} Uploading...{directUploadProgress}%</p>
-                    <p>Loaded: {loadedStatus} MB</p>
-                    <progress value={directUploadProgress} max="100" />   
-                    <p>TotalUploaded: {totalUploadedSizeMB} MB</p>             
-                </div>
-                
-            }
-            {
-              progress==100 && <p>Processing...</p>
-            } 
-            <div className="flex gap-2 py-2">
-              {/* <Button onClick={()=>serverUpload('uploadDrive')} disabled={loading}>Upload Drive</Button> */}
-              <Button onClick={directUpload} disabled={loading}>Direct Upload</Button>
-              {/* <Button color='light' onClick={()=>serverUpload('uploadLocal')} disabled={loading}>Upload Local</Button>               */}
-            </div>        
+          <div className="w-full flex mb-2">
+            <input type="text" className="rounded-md w-[250px]" placeholder="Enter Code to upload" 
+                    onChange={(e)=>{
+                      setSecret(e.target.value);
+                    }}
+            />
+          </div>
 
-            {
-                wakeLockActivate && <p>Wake lock Activated</p>
-            }
-          </div>            
+          {
+            secret==='2669' &&
+            <div className="w-full p-4 border rounded-md border-gray-500">
+              <div className="flex flex-wrap gap-2 py-2">
+                <input type="file" accept="image/*,video/*" multiple onChange={(e)=>setFiles(e.target.files)}  ref={fileInputRef} disabled={loading}/>              
+                <Button onClick={directUpload} disabled={loading}>Upload</Button>
+              </div>        
+
+              {
+                  wakeLockActivate && <p>Wake lock Activated</p>
+              }
+              {loading && 
+                  <div>
+                      {/* <p>Uploading...{progress}%</p>
+                      <progress value={progress} max="100" /> */}
+                      <p>Total Size:{totalFileSize} MB</p>
+                      <p>{currentFile} Uploading...{directUploadProgress}%</p>
+                      <p>Loaded: {loadedStatus} MB</p>
+                      <progress value={directUploadProgress} max="100" />   
+                      <p>TotalUploaded: {totalUploadedSizeMB} MB</p>             
+                  </div>
+                  
+              }
+              {
+                progress==100 && <p>Processing...</p>
+              }            
+            </div>             
+          }
+           
         {/* ////////////// File Uploader end///////////// */}
           <div className="p-2">
             <h2>
@@ -365,13 +373,13 @@ export default function UploadFile(){
             </Modal>             
             <Tabs aria-label="Full width tabs" variant="fullWidth">
               <Tabs.Item active title="Images" icon={HiUserCircle}>
-                    <div className="w-full flex flex-col justify-center md:flex-row flex-wrap gap-2 bg-gray-100 ">
+                    <div className="w-full flex flex-col justify-center md:flex-row flex-wrap gap-2">
                       {images.map((file) => (
                         <div key={file.id} >              
-                          <Card className=" flex w-full overflow-hidden justify-center items-center">
+                          <div className="flex flex-col gap-2 w-full overflow-hidden justify-center items-center">
                             {
                               file.thumbnailLink &&
-                              <img src={file.thumbnailLink.replace('=s220','=s400')} referrerPolicy="no-referrer"/>
+                              <img src={file.thumbnailLink.replace('=s220','=s400')} className="rounded-md" referrerPolicy="no-referrer"/>
                             }
                             
                             <div className="flex gap-2">                          
@@ -390,20 +398,20 @@ export default function UploadFile(){
                                       
                             </div> 
 
-                          </Card>                  
+                          </div>                  
                         </div>
                       ))}
                     </div>          
               </Tabs.Item>
               <Tabs.Item title="Videos" icon={MdDashboard}>
 
-                <div className="w-full flex flex-col justify-center md:flex-row flex-wrap gap-2 bg-gray-100 ">
+                <div className="w-full flex flex-col justify-center md:flex-row flex-wrap gap-2">
                   {videos.map((file) => (
                     <div key={file.id} >              
-                      <Card className=" flex w-full overflow-hidden justify-center items-center">
+                      <div className="flex flex-col gap-2 w-full overflow-hidden justify-center items-center">
                         {
                           file.thumbnailLink &&
-                          <img src={file.thumbnailLink.replace('=s220','=s400')} referrerPolicy="no-referrer"/>
+                          <img src={file.thumbnailLink.replace('=s220','=s400')} className="rounded-md" referrerPolicy="no-referrer"/>
                         }
                         
                         <div className="flex gap-2">
@@ -419,7 +427,7 @@ export default function UploadFile(){
                                   
                         </div> 
 
-                      </Card>                  
+                      </div>                  
                     </div>
                   ))} 
                 </div>            
