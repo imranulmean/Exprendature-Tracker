@@ -310,7 +310,7 @@ export default function UploadFile(){
        
         {/* ////////////// File Uploader ///////////// */}
           <div className="w-full flex mb-2">
-            <input type="text" className="rounded-md w-[250px]" placeholder="Enter Code to upload" 
+            <input type="password" className="rounded-md w-[250px] border border-gray-300" placeholder="Enter Code to upload" 
                     onChange={(e)=>{
                       setSecret(e.target.value);
                     }}
@@ -318,10 +318,10 @@ export default function UploadFile(){
           </div>
 
           {
-            secret==='2669' &&
-            <div className="w-full p-4 border rounded-md border-gray-500">
+            secret==='26samy69' &&
+            <div className="w-full p-4 border rounded-md border-gray-300">
               <div className="flex flex-wrap gap-2 py-2">
-                <input type="file" accept="image/*,video/*" multiple onChange={(e)=>setFiles(e.target.files)}  ref={fileInputRef} disabled={loading}/>              
+                <input type="file" accept="image/*,video/*" multiple onChange={(e)=>setFiles(e.target.files)}  ref={fileInputRef} disabled={loading}/>
                 <Button onClick={directUpload} disabled={loading}>Upload</Button>
               </div>        
 
