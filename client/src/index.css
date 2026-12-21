@@ -80,3 +80,86 @@ body{
   .focus\:ring-4:focus {
     box-shadow: none !important;
 }
+
+.samaya-banner {
+  background: #050509;
+}
+
+.samaya-banner,
+.samayra-banner {
+  background: #050509;
+  border-radius: 14px;
+  padding: 25px 15px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.samaya-stars,
+.sam ayra-stars {
+  color: #f9b8ff;
+}
+
+.sam ayra-stars,
+.samayra-stars {
+  font-size: 20px;
+  letter-spacing: 8px;
+  animation: twinkle 2s infinite alternate;
+}
+
+.sam ayra-small,
+.samayra-small {
+  color: #f5c7ff;
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin: 15px 0 5px;
+}
+
+.samayra-name {
+  font-size: clamp(38px, 8vw, 65px);
+  font-weight: 900;
+  letter-spacing: 5px;
+  background: linear-gradient(
+    90deg,
+    #ff69c9,
+    #b58aff,
+    #67dfff,
+    #ffe28a,
+    #ff69c9
+  );
+  background-size: 300%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: rainbow 5s linear infinite;
+  margin: 8px 0;
+}
+
+.samayra-subtitle {
+  color: #c5a7ff;
+  font-style: italic;
+  font-size: 20px;
+}
+
+.samayra-message {
+  color: #d4d4e5;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.samayra-love {
+  color: #ffb6df;
+  font-size: 17px;
+  margin-top: 12px;
+}
+
+@keyframes rainbow {
+  to { background-position: 300% center; }
+}
+
+@keyframes twinkle {
+  from { opacity: .4; transform: scale(.95); }
+  to { opacity: 1; transform: scale(1.08); }
+}
+
+/* Fountain Stars */
+

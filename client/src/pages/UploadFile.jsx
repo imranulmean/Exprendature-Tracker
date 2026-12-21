@@ -275,6 +275,27 @@ export default function UploadFile(){
       }
     return(
         <div className="w-full flex flex-col justify-center items-center p-2">
+          
+          <div className="samayra-banner w-full mb-2">
+            <div className="samayra-stars">✦　✧　★　✦　✧</div>
+
+            <p className="samayra-small">✧ A LITTLE WORLD OF ✧</p>
+
+            <h1 className="samayra-name">SAMAYRA</h1>
+
+            <h3 className="samayra-subtitle">
+              ♡ Our Little Princess ♡
+            </h3>
+
+            <p className="samayra-message">
+              Every picture tells a story,
+              every video holds a memory.
+            </p>
+
+            <p className="samayra-love">
+              Forever loved, Samayra ❤️
+            </p>
+          </div>          
           {/* {
             (!currentUser && (userKey == 'dad' || userKey == 'chacha')) &&
             <Link to='/login' state={{ from: `/upload/${userKey}` }}
